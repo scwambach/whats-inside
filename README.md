@@ -5,7 +5,7 @@ Printable QR labels for storage bins. Scan a bin's label with your phone camera 
 - `/` — fuzzy search across every bin and item
 - `/bin/<id>` — what's in a bin (this is what the QR code opens); `/bin/3` also works and shows bin number 3
 - `/admin` — password-protected: create, edit, delete and drag-to-reorder bins, select bins to print
-- `/print` — printable sheet of 2"×2" QR labels, 9 per letter page
+- `/print` — printable sheet of 2"×2" QR labels, 9 per letter page, or larger labels with the item list, 4 per page
 
 Each bin has a saved number you can edit (new bins default to one past the highest; no two bins can share a number). Dragging in the admin list only changes the order bins are listed in. QR codes link to each bin's permanent id, so a label keeps opening the right bin even if you change its number.
 
@@ -24,6 +24,8 @@ Changing `ADMIN_PASSWORD` logs out every device.
 ## Printing
 
 Select bins in the admin list and click **Print labels** (or **Print label** while editing a bin). In the print dialog, set scale to **100% / Actual size** (not "Fit to page") so the codes come out at exactly 2". Cut along the dashed lines and tape on.
+
+Tick **Include item list & description** on the print page for bigger labels (4 per page) that also show the bin's description and a numbered list of its items. Long lists shrink to fit; if they still don't fit, the label ends with "+N more · scan for full list". Bins marked **Heavy** in the editor get a black HEAVY box next to their number on both label styles.
 
 ## Local development
 

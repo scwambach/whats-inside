@@ -117,7 +117,7 @@ label.field {
   letter-spacing: 0.08em;
   color: var(--muted);
 }
-label.field input {
+label.field input, label.field textarea {
   margin-top: 6px;
   font: 1rem/1.5 var(--font-body);
   text-transform: none;
@@ -415,3 +415,34 @@ body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbin
   white-space: nowrap;
 }
 .bin-list.saving .handle { opacity: 0.4; cursor: progress; }
+
+/* ---- Heavy bins & description ---- */
+
+.heavy-tag {
+  display: inline-block;
+  padding: 2px 8px 1px;
+  border: 2px solid var(--yellow);
+  border-radius: 4px;
+  background: #000;
+  color: var(--yellow);
+  font: 700 0.75rem/1.3 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  vertical-align: middle;
+}
+.heavy-tag::before { content: "⚠ "; }
+.heavy-tag.lg { font-size: 1rem; padding: 4px 10px 3px; }
+
+.heavy-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.heavy-toggle input { width: 20px; height: 20px; flex: none; }
+.heavy-toggle:has(input:checked) { border-color: var(--yellow); }
+
+.description { margin: 10px 0 0; white-space: pre-line; }

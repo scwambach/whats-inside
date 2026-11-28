@@ -168,7 +168,7 @@ function visibleBins() {
   const q = filter.trim().toLowerCase();
   if (!q) return bins;
   return bins.filter((bin) =>
-    [String(bin.number), bin.name, bin.location, ...bin.items.flatMap((i) => [i.name, i.notes])]
+    [String(bin.number), bin.name, bin.location, bin.description, ...bin.items.flatMap((i) => [i.name, i.notes])]
       .some((s) => s && s.toLowerCase().includes(q)));
 }
 
@@ -189,7 +189,7 @@ function renderList() {
       <li>
         <label class="check"><input type="checkbox" value="${bin.id}" ${selected.has(bin.id) ? "checked" : ""} aria-label="Select bin ${bin.number}"></label>
         <a href="#/bin/${bin.id}">
-          <span class="bin-head"><span class="bin-num">${bin.number}</span> <strong>${esc(bin.name || `Bin ${bin.number}`)}</strong></span>
+          <span class="bin-head"><span class="bin-num">${bin.number}</span> <strong>${esc(bin.name || `Bin ${bin.number}`)}</strong>${bin.heavy ? ` <span class="heavy-tag">Heavy</span>` : ""}</span>
           <span class="sub">${[bin.location, itemCount(bin)].filter(Boolean).map(esc).join(" · ")}</span>
         </a>
         <button type="button" class="handle" title="Drag to reorder" aria-label="Move bin ${bin.number}. Use arrow keys to move it up or down.">⠿</button>
@@ -341,7 +341,7 @@ function showOrderStatus(state) {
 function showEditor(bin) {
   const isNew = !bin;
   draft = isNew
-    ? { number: bins.reduce((max, b) => Math.max(max, b.number), 0) + 1, name: "", location: "", items: [] }
+    ? { number: bins.reduce((max, b) => Math.max(max, b.number), 0) + 1, name: "", location: "", description: "", heavy: false, items: [] }
     : structuredClone(bin);
   document.title = `${isNew ? "New bin" : `Bin ${bin.number}`} · Admin`;
 
@@ -352,6 +352,8 @@ function showEditor(bin) {
         <label class="field">Number <input type="number" name="number" min="1" step="1" inputmode="numeric" value="${esc(draft.number)}"></label>
         <label class="field">Name <input type="text" name="name" value="${esc(draft.name)}" placeholder="e.g. Christmas lights"></label>
         <label class="field">Location <input type="text" name="location" value="${esc(draft.location)}" placeholder="e.g. Garage, top shelf"></label>
+        <label class="field wide">Description <textarea name="description" rows="2" placeholder="Optional, e.g. Outdoor lights and extension cords for the porch">${esc(draft.description)}</textarea></label>
+        <label class="heavy-toggle wide"><input type="checkbox" name="heavy" ${draft.heavy ? "checked" : ""}> <span><strong>Heavy</strong> <span class="muted small">Marked HEAVY on the bin's page and printed label</span></span></label>
       </div>
 
       <h2 style="margin-top:24px">Items <span class="muted" id="item-count"></span></h2>
@@ -385,7 +387,9 @@ function showEditor(bin) {
     const row = e.target.closest(".item-row");
     if (row) {
       draft.items[Number(row.dataset.i)][e.target.dataset.field] = e.target.value;
-    } else if (["number", "name", "location"].includes(e.target.name)) {
+    } else if (e.target.name === "heavy") {
+      draft.heavy = e.target.checked;
+    } else if (["number", "name", "location", "description"].includes(e.target.name)) {
       draft[e.target.name] = e.target.value;
       if (e.target.name === "number") form.querySelector("#number-badge").textContent = e.target.value || "?";
     }
@@ -448,7 +452,14 @@ function showEditor(bin) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const items = draft.items.filter((i) => i.name.trim());
-    const body = { number: draft.number, name: draft.name, location: draft.location, items };
+    const body = {
+      number: draft.number,
+      name: draft.name,
+      location: draft.location,
+      description: draft.description ?? "",
+      heavy: Boolean(draft.heavy),
+      items,
+    };
     const saveButton = form.querySelector("[type=submit]");
     saveButton.disabled = true;
     try {

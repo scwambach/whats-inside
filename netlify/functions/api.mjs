@@ -170,7 +170,13 @@ function cleanBin(body) {
     .map((i) => ({ name: text(i?.name, 200), qty: text(i?.qty, 30), notes: text(i?.notes, 1000) }))
     .filter((i) => i.name)
     .slice(0, MAX_ITEMS);
-  return { name: text(body.name, 120), location: text(body.location, 120), items };
+  return {
+    name: text(body.name, 120),
+    location: text(body.location, 120),
+    description: text(body.description, 2000),
+    heavy: body.heavy === true,
+    items,
+  };
 }
 
 function numberTaken(bins, number) {

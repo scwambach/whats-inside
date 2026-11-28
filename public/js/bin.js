@@ -35,8 +35,10 @@ async function load() {
     <div class="bin-head">
       <span class="bin-num lg">${bin.number}</span>
       <h1>${esc(bin.name || `Bin ${bin.number}`)}</h1>
+      ${bin.heavy ? `<span class="heavy-tag lg">Heavy</span>` : ""}
     </div>
     ${bin.location ? `<p class="location">${esc(bin.location)}</p>` : ""}
+    ${bin.description ? `<p class="description">${esc(bin.description)}</p>` : ""}
     ${bin.items.length
       ? `<ul class="items card">${bin.items.map((item) => `
           <li>

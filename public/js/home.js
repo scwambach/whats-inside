@@ -20,7 +20,7 @@ async function init() {
   // One record per bin (matches its name/location) and one per item.
   const records = [];
   for (const bin of bins) {
-    records.push({ bin, binName: bin.name, location: bin.location });
+    records.push({ bin, binName: bin.name, location: bin.location, description: bin.description });
     for (const item of bin.items) {
       records.push({ bin, item, itemName: item.name, notes: item.notes });
     }
@@ -31,6 +31,7 @@ async function init() {
       { name: "binName", weight: 2 },
       { name: "notes", weight: 1 },
       { name: "location", weight: 1 },
+      { name: "description", weight: 1 },
     ],
     threshold: 0.4,
     ignoreLocation: true,
@@ -108,6 +109,7 @@ function binHead(bin) {
   return `<div class="bin-head">
     <span class="bin-num">${bin.number}</span>
     <h2>${esc(bin.name || `Bin ${bin.number}`)}</h2>
+    ${bin.heavy ? `<span class="heavy-tag">Heavy</span>` : ""}
     ${bin.location ? `<span class="muted small">${esc(bin.location)}</span>` : ""}
   </div>`;
 }
