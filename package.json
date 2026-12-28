@@ -6,6 +6,6 @@
     "dev": "npx netlify-cli dev"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.4"
+    "@netlify/blobs": "^11.1.15"
   }
 }
